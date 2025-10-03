@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kindle Kids Pre School Registration</title>
+  <link rel="stylesheet" href="style2.css">
+  <style>
+    .alert {
+      display: none; /* Hidden by default */
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      position: relative;
+    }
+    .alert.success {
+      background-color: #dff0d8;
+      color: #3c763d;
+      border-color: #d6e9c6;
+    }
+    .alert.error {
+      background-color: #f2dede;
+      color: #a94442;
+      border-color: #ebccd1;
+    }
+    .close-btn {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      border: none;
+      background: none;
+      font-size: 16px;
+      cursor: pointer;
+      color: inherit;
+    }
+  </style>
+  <script>
+    function validateForm() {
+      const fullName = document.forms["registrationForm"]["fullName"].value;
+      const username = document.forms["registrationForm"]["username"].value;
+      const email = document.forms["registrationForm"]["email"].value;
+      const phone = document.forms["registrationForm"]["phone"].value;
+      const password = document.forms["registrationForm"]["password"].value;
+      const confirmPassword = document.forms["registrationForm"]["confirmPassword"].value;
+
+      const specialCharPattern = /[!@#$%^&*(),.?":{}|<>]/;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phonePattern = /^\d{10}$/;
+      const alertBox = document.getElementById("alertBox");
+
+      // Clear previous alerts
+      alertBox.style.display = 'none';
+      alertBox.className = '';
+
+      // Validate Full Name
+      if (fullName.length < 6) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = "Full Name must be at least 6 characters long.";
+        alertBox.style.display = 'block';
+        return false;
+      }
+
+      // Validate Username
+      if (username.length < 6 || !specialCharPattern.test(username)) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = "Username must be at least 6 characters long and contain a special character.";
+        alertBox.style.display = 'block';
+        return false;
+      }
+
+      // Validate Email
+      if (!emailPattern.test(email)) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = "Please enter a valid email address.";
+        alertBox.style.display = 'block';
+        return false;
+      }
+
+      // Validate Phone Number
+      if (!phonePattern.test(phone)) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = "Phone Number must be exactly 10 digits.";
+        alertBox.style.display = 'block';
+        return false;
+      }
+
+      // Validate Password
+      if (password.length < 8 || !specialCharPattern.test(password)) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = "Password must be at least 8 characters long and contain a special character.";
+        alertBox.style.display = 'block';
+        return false;
+      }
+
+      // Confirm Password
+      if (password !== confirmPassword) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = "Passwords do not match.";
+        alertBox.style.display = 'block';
+        return false;
+      }
+
+      // If all validations pass
+      alertBox.className = 'alert success';
+      alertBox.textContent = "Registration successful!";
+      alertBox.style.display = 'block';
+      return true; // All validations passed
+    }
+
+    function closeAlert() {
+      const alertBox = document.getElementById("alertBox");
+      alertBox.style.display = 'none';
+    }
+  </script>
+</head>
+<body>
+ 
+  <div class="container">
+    <!-- Title section -->
+    <div class="title">Registration Form</div>
+    <div class="content"> 
+      <!-- Registration form -->
+      <form name="registrationForm" action="#" onsubmit="return validateForm()">
+        <div id="alertBox" class="alert">
+          <button class="close-btn" onclick="closeAlert()">×</button>
+          <!-- Alert message will be inserted here -->
+        </div>
+        <div class="user-details">
+          <!-- Input for Full Name -->
+          <div class="input-box">
+            <span class="details">Full Name</span>
+            <input type="text" name="fullName" placeholder="Enter your name" required>
+          </div>
+          <!-- Input for Username -->
+          <div class="input-box">
+            <span class="details">Username</span>
+            <input type="text" name="username" placeholder="Enter your username" required>
+          </div>
+          <!-- Input for Email -->
+          <div class="input-box">
+            <span class="details">Email</span>
+            <input type="email" name="email" placeholder="Enter your email" required>
+          </div>
+          <!-- Input for Phone Number -->
+          <div class="input-box">
+            <span class="details">Phone Number</span>
+            <input type="tel" name="phone" placeholder="Enter your number" required>
+          </div>
+          <!-- Input for Password -->
+          <div class="input-box">
+            <span class="details">Password</span>
+            <input type="password" name="password" placeholder="Enter your password" required>
+          </div>
+          <!-- Input for Confirm Password -->
+          <div class="input-box">
+            <span class="details">Confirm Password</span>
+            <input type="password" name="confirmPassword" placeholder="Confirm your password" required>
+          </div>
+        </div>
+        <div class="gender-details">
+          <input type="radio" name="gender" id="dot-1">
+          <input type="radio" name="gender" id="dot-2">
+          <span class="gender-title">Gender</span>
+          <div class="category">
+            <label for="dot-1">
+              <span class="dot one"></span>
+              <span class="gender">Male</span>
+            </label>
+            <label for="dot-2">
+              <span class="dot two"></span>
+              <span class="gender">Female</span>
+            </label>
+          </div>
+        </div>
+        <!-- Submit button -->
+        <div class="button">
+          <input type="submit" value="Register">
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
